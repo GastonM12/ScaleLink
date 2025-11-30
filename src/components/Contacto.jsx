@@ -1,10 +1,17 @@
 import "../assets/css/Contacto.css";
+import { motion } from "motion/react";
 
 const Contacto = () => {
    return (
       <section className="contacto">
          <div className="content-cotacto">
-            <div className="contato-datos">
+            <motion.div
+               className="contato-datos"
+               initial={{ opacity: 0, x: -50 }}
+               whileInView={{ opacity: 1, x: 0 }}
+               viewport={{ once: true }}
+               transition={{ duration: 0.8 }}
+            >
                <h2>Contacto</h2>
                <p className="contacto-descripcion">
                   Estamos listos para escuchar sobre tu próximo proyecto. Ya sea
@@ -19,8 +26,14 @@ const Contacto = () => {
                <p>3536560562</p>
                <h4>Direccion</h4>
                <p>Santa Fe</p>
-            </div>
-            <div className="content-form">
+            </motion.div>
+            <motion.div
+               className="content-form"
+               initial={{ opacity: 0, x: 50 }}
+               whileInView={{ opacity: 1, x: 0 }}
+               viewport={{ once: true }}
+               transition={{ duration: 0.8 }}
+            >
                <form className="formulario">
                   <h3 className="titulo-formulario">Formulario de contacto</h3>
                   <label className="label-input" htmlFor="nombre">
@@ -41,7 +54,7 @@ const Contacto = () => {
                   <textarea id="mensaje" className="inputUno" name="mensaje" />
                   <button className="btn-enviar" type="submit">Enviar</button>
                </form>
-            </div>
+            </motion.div>
          </div>
       </section>
    );

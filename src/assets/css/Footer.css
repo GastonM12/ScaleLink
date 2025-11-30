@@ -1,13 +1,111 @@
 .footer {
    width: 100%;
-   height: 40%;
-   margin-top: 0;
-   border-top:1px solid rgba(255, 255, 255, 0.2);
-   background: RGBA(0, 0, 0, 1);
-   background: linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 1) 0%,
-      rgba(4, 4, 4, 1) 41%,
-      rgb(6, 6, 6, 1) 71%
-   );
+   background: linear-gradient(180deg,
+         rgba(0, 0, 0, 1) 0%,
+         rgba(10, 10, 10, 1) 100%);
+   color: var(--foreground);
+   padding: 4rem 2rem 1rem;
+   border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-container {
+   max-width: 1200px;
+   margin: 0 auto;
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+   gap: 3rem;
+   margin-bottom: 3rem;
+}
+
+.footer-column {
+   display: flex;
+   flex-direction: column;
+   gap: 1.5rem;
+}
+
+.logo-footer {
+   width: 150px;
+   height: auto;
+   object-fit: contain;
+}
+
+.footer-description {
+   color: #ffffff;
+   font-size: 0.95rem;
+   line-height: 1.6;
+   max-width: 300px;
+}
+
+.footer-title {
+   font-size: 1.2rem;
+   font-weight: 600;
+   color: #ffffff !important;
+   margin-bottom: 0.5rem;
+   position: relative;
+   display: inline-block;
+}
+
+.footer-title::after {
+   content: '';
+   position: absolute;
+   left: 0;
+   bottom: -8px;
+   width: 40px;
+   height: 2px;
+   background-color: var(--primary);
+   border-radius: 2px;
+}
+
+.footer-links,
+.footer-contact {
+   list-style: none;
+   padding: 0;
+   margin: 0;
+   display: flex;
+   flex-direction: column;
+   gap: 0.8rem;
+}
+
+.footer-links a,
+.footer-links a:visited,
+.footer-links a:active {
+   color: #ffffff !important;
+   text-decoration: none;
+   transition: color 0.3s ease, transform 0.3s ease;
+   display: inline-block;
+}
+
+.footer-links a:hover {
+   color: var(--primary) !important;
+   transform: translateX(5px);
+   text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+}
+
+.footer-contact li {
+   display: flex;
+   align-items: center;
+   gap: 0.8rem;
+   color: #ffffff;
+}
+
+.contact-icon {
+   font-size: 1.2rem;
+}
+
+.footer-bottom {
+   border-top: 1px solid rgba(255, 255, 255, 0.1);
+   padding-top: 1.5rem;
+   text-align: center;
+   color: #ffffff;
+   font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+   .footer {
+      padding: 3rem 1.5rem 1rem;
+   }
+
+   .footer-container {
+      gap: 2.5rem;
+   }
 }
