@@ -13,10 +13,12 @@
    align-items: center;
    font-size: 59px;
    font-weight: bold;
-   z-index: 0; /* asegura que el contenido esté por encima del degradado */
-   overflow: hidden; /* evita que el pseudo-elemento se desborde */
+   z-index: 0;
+   /* asegura que el contenido esté por encima del degradado */
+   overflow: hidden;
+   /* evita que el pseudo-elemento se desborde */
    background-attachment: fixed;
-   transform: translate(180deg);
+   margin-top: -1px;
 }
 
 .pricing-section::before {
@@ -26,13 +28,15 @@
    left: 0;
    width: 100%;
    height: 100%;
-   background: linear-gradient(
-      to top,
-      rgb(0, 0, 0) 0%,
-      hsla(240, 20%, 2%, 0.363) 100%
-   );
-   z-index: -1; /* coloca el degradado detrás del contenido */
-   pointer-events: none; /* no interfiere con clics o interacciones */
+   background: linear-gradient(to bottom,
+         #000000 0%,
+         rgba(0, 0, 0, 0.6) 15%,
+         rgba(0, 0, 0, 0.6) 85%,
+         #000000 100%);
+   z-index: -1;
+   /* coloca el degradado detrás del contenido */
+   pointer-events: none;
+   /* no interfiere con clics o interacciones */
 }
 
 .pricing-title {
@@ -52,7 +56,7 @@
 }
 
 .pricing-card {
-   background: rgba(39, 41, 43, 0.18);
+   background: rgba(10, 10, 10, 0.85);
    backdrop-filter: blur(12px);
    -webkit-backdrop-filter: blur(12px);
    border: 1px solid rgba(255, 255, 255, 0.2);
@@ -115,12 +119,19 @@
    cursor: pointer;
    transition: background-color 0.3s ease, transform 0.3s ease;
    margin-top: auto;
-   caja-sombra: 7px 10px 26px 3px rgba(0,0,0,0.75);
--webkit-caja-sombra: 7px 10px 26px 3px rgba(0,0,0,0.75);
--moz-caja-sombra: 7px 10px 26px 3px rgba(0,0,0,0.75);
+   caja-sombra: 7px 10px 26px 3px rgba(0, 0, 0, 0.75);
+   -webkit-caja-sombra: 7px 10px 26px 3px rgba(0, 0, 0, 0.75);
+   -moz-caja-sombra: 7px 10px 26px 3px rgba(0, 0, 0, 0.75);
 }
 
 .btn-consultar:hover {
    background-color: #f06000;
    transform: scale(1.05);
+   box-shadow: 0 0 15px rgba(240, 96, 0, 0.4);
+}
+
+.pricing-card.featured {
+   transform: scale(1.05);
+   border: 2px solid #f06000;
+   box-shadow: 0 0 20px rgba(240, 96, 0, 0.2);
 }

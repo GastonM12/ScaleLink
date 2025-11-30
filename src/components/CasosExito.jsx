@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "motion/react";
 import "../assets/css/CasosExito.css";
 
 const CasosExito = () => {
@@ -40,12 +41,24 @@ const CasosExito = () => {
 
    return (
       <section className="pricing-section">
-         <h2 className="pricing-title">Nuestros Servicios</h2>
+         <motion.h2
+            className="pricing-title"
+            initial={{ opacity: 0, y: -20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+         >
+            Nuestros Servicios
+         </motion.h2>
          <div className="pricing-container">
             {servicesAsTiers.map((tier, index) => (
-               <div
+               <motion.div
                   key={index}
                   className={`pricing-card ${tier.featured ? "featured" : ""}`}
+                  initial={{ opacity: 0, y: 50 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.2 }}
                >
                   <h3 className="tier-title">{tier.title}</h3>
                   <ul className="tier-features">
@@ -54,7 +67,7 @@ const CasosExito = () => {
                      ))}
                   </ul>
                   <button className="btn-consultar">{tier.buttonText}</button>
-               </div>
+               </motion.div>
             ))}
          </div>
       </section>

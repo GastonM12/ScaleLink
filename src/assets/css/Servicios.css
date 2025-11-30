@@ -15,8 +15,10 @@
    align-items: center;
    font-size: 59px;
    font-weight: bold;
-   z-index: 0; /* asegura que el contenido esté por encima del degradado */
-   overflow: hidden; /* evita que el pseudo-elemento se desborde */
+   z-index: 0;
+   /* asegura que el contenido esté por encima del degradado */
+   overflow: hidden;
+   /* evita que el pseudo-elemento se desborde */
    background-attachment: fixed;
 }
 
@@ -28,8 +30,22 @@
    width: 100%;
    height: 180%;
    background: linear-gradient(to top, rgba(0, 0, 0, 0) 0%, #000000 100%);
-   z-index: -1; /* coloca el degradado detrás del contenido */
-   pointer-events: none; /* no interfiere con clics o interacciones */
+   z-index: -1;
+   /* coloca el degradado detrás del contenido */
+   pointer-events: none;
+   /* no interfiere con clics o interacciones */
+}
+
+.service::after {
+   content: "";
+   position: absolute;
+   bottom: 0;
+   left: 0;
+   width: 100%;
+   height: 20%;
+   background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #000000 100%);
+   z-index: -1;
+   pointer-events: none;
 }
 
 .content-service-cards {
@@ -37,16 +53,19 @@
    -webkit-animation: slide-in-fwd-center 2s;
    animation: slide-in-fwd-center 2s;
 }
+
 .content-service-cards-none {
    display: flex;
    -webkit-animation: scale-out-center 1s;
    animation: scale-out-center 1s;
 }
+
 .card-service {
    display: flex;
    flex-direction: column;
    align-items: center;
 }
+
 .card-service h3 {
    font-size: 50px;
    margin-top: -50px;
@@ -55,17 +74,22 @@
    line-height: 100%;
    z-index: 1;
 }
+
 .card-service p {
    width: 650px;
    margin-top: 20px;
    text-align: center;
    font-size: 14px;
    font-weight: 400;
-   font-family: "Arial", "Helvetica", sans-serif; /* Fuente legible y moderna */
-   font-size: 16px; /* Tamaño cómodo para leer */
-   line-height: 1.6; /* Espaciado entre líneas */
+   font-family: "Arial", "Helvetica", sans-serif;
+   /* Fuente legible y moderna */
+   font-size: 16px;
+   /* Tamaño cómodo para leer */
+   line-height: 1.6;
+   /* Espaciado entre líneas */
    color: #ffffff;
 }
+
 .service-content-img {
    position: relative;
    width: 500px;
@@ -73,6 +97,7 @@
    -webkit-animation: tilt-in-bottom-2 0.9s alternar;
    animation: tilt-in-bottom-2 0.9s alternar;
 }
+
 .service-content-img-none {
    position: relative;
    width: 500px;
@@ -84,9 +109,11 @@
 .sercive-img {
    width: 100%;
    height: 100%;
-   opacity: 0.49; /* Corregido: usar valor entre 0 y 1 */
+   opacity: 0.49;
+   /* Corregido: usar valor entre 0 y 1 */
    display: block;
-   object-fit: cover; /* Para que la imagen se ajuste bien */
+   object-fit: cover;
+   /* Para que la imagen se ajuste bien */
 }
 
 .service-content-img::before {
@@ -97,9 +124,11 @@
    width: 100%;
    height: 100%;
    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, #06060a 100%);
-   z-index: 1; /* Encima de la imagen */
+   z-index: 1;
+   /* Encima de la imagen */
    pointer-events: none;
 }
+
 .btn-service {
    height: 45px;
    margin-top: 15px;
@@ -107,6 +136,7 @@
    border: 1px solid rgb(0, 0, 0);
    background-color: #111111;
 }
+
 /* Mantén todo tu CSS existente y agrega esto al final */
 
 .carousel-controls {
@@ -117,6 +147,7 @@
    -webkit-animation: tilt-in-bottom-2 0.9s alternar;
    animation: tilt-in-bottom-2 0.9s alternar;
 }
+
 .carousel-controls-none {
    display: flex;
    align-items: center;
@@ -142,8 +173,13 @@
 
 .carousel-btn:hover {
    background: rgba(255, 255, 255, 0);
-   color: rgb(230, 69, 11);
+   color: #f06000;
    transform: scale(1.1);
+}
+
+.card-service:hover .btn-service {
+   border-color: #f06000;
+   color: #f06000;
 }
 
 .content-service-cards {
@@ -166,30 +202,32 @@
    width: 350px;
    height: 350px;
 }
+
 .content-servicio {
    width: 100%;
 
 }
+
 .service-title {
    margin-left: 200px;
    margin-bottom: 20px;
    font-size: 40px;
-   -webkit-animation: tracking-in-expand 0.7s
-      cubic-bezier(0.215, 0.61, 0.355, 1) both;
+   -webkit-animation: tracking-in-expand 0.7s cubic-bezier(0.215, 0.61, 0.355, 1) both;
    animation: tracking-in-expand 0.7s cubic-bezier(0.215, 0.61, 0.355, 1) both;
 }
+
 .service-title-none {
    margin-left: 200px;
    font-size: 40px;
-   -webkit-animation: tracking-out-contract 0.7s
-      cubic-bezier(0.55, 0.085, 0.68, 0.53) both;
-   animation: tracking-out-contract 0.7s cubic-bezier(0.55, 0.085, 0.68, 0.53)
-      both;
+   -webkit-animation: tracking-out-contract 0.7s cubic-bezier(0.55, 0.085, 0.68, 0.53) both;
+   animation: tracking-out-contract 0.7s cubic-bezier(0.55, 0.085, 0.68, 0.53) both;
 }
+
 .card-service.active {
    opacity: 1;
    transform: scale(1);
 }
+
 .card-service.active .sercive-img {
    opacity: 0.99;
 }
@@ -199,7 +237,8 @@
 .card-service.inactive p,
 .card-service.inactive .btn-service {
    opacity: 0;
-   pointer-events: none; /* Evita clics en contenido invisible */
+   pointer-events: none;
+   /* Evita clics en contenido invisible */
 }
 
 /* Contenido de la tarjeta (para la transición) */
@@ -213,7 +252,8 @@
 .card-service.active h3,
 .card-service.active p,
 .card-service.active .btn-service {
-   opacity: 0; /* Inicia invisible para que la animación lo muestre */
+   opacity: 0;
+   /* Inicia invisible para que la animación lo muestre */
    animation: fadeInUp 0.6s 0.3s cubic-bezier(0.39, 0.575, 0.565, 1) forwards;
 }
 
@@ -245,18 +285,21 @@
       transform: rotateY(-30deg) translateY(300px) skewY(30deg);
       opacity: 0;
    }
+
    100% {
       -webkit-transform: rotateY(0deg) translateY(0) skewY(0deg);
       transform: rotateY(0deg) translateY(0) skewY(0deg);
       opacity: 1;
    }
 }
+
 @keyframes tilt-in-bottom-2 {
    0% {
       -webkit-transform: rotateY(-30deg) translateY(300px) skewY(30deg);
       transform: rotateY(-30deg) translateY(300px) skewY(30deg);
       opacity: 0;
    }
+
    100% {
       -webkit-transform: rotateY(0deg) translateY(0) skewY(0deg);
       transform: rotateY(0deg) translateY(0) skewY(0deg);

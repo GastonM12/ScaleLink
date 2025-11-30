@@ -1,39 +1,13 @@
 import { useState } from "react";
-
+import { useNavigate } from "react-router-dom";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import image from "../assets/image/serviceUno.png";
-import imageDos from "../assets/image/serviceDos.png";
-import imageTres from "../assets/image/serviceTres.png";
+import { services } from "../data/services";
 
 import "../assets/css/Servicios.css";
 
 const Servicios = ({ scrollPosition }) => {
    const [activeIndex, setActiveIndex] = useState(1); // Card del medio activa
-
-   const services = [
-      {
-         id: 1,
-         image: image,
-         title: "Google Maps",
-         description:
-            "Potenciá la visibilidad de tu negocio en tu zona. Te ayudamos a aparecer en Google Maps con una ficha optimizada que mejora tu posicionamiento local y atrae nuevos clientes todos los días.",
-      },
-      {
-         id: 2,
-         image: imageTres,
-
-         title: "Automatizaciones inteligentes",
-         description:
-            "Sitios web modernos y responsive que convierten visitantes en clientes. Diseño profesional adaptado a tu marca.",
-      },
-      {
-         id: 3,
-         image: imageDos,
-         title: "Diseño de paginas web",
-         description:
-            "Sitios web modernos y responsive que convierten visitantes en clientes. Diseño profesional adaptado a tu marca.",
-      },
-   ];
+   const navigate = useNavigate();
 
    const handlePrev = () => {
       setActiveIndex((prev) => (prev === 0 ? services.length - 1 : prev - 1));
@@ -48,7 +22,7 @@ const Servicios = ({ scrollPosition }) => {
    };
 
    return (
-      <section className="service">
+      <section className="service" id="servicios">
          <div className="content-servicio">
             <h2
                className={
@@ -79,9 +53,8 @@ const Servicios = ({ scrollPosition }) => {
                   return (
                      <div
                         key={service.id}
-                        className={`card-service ${
-                           isActive ? "active" : "inactive"
-                        }`}
+                        className={`card-service ${isActive ? "active" : "inactive"
+                           }`}
                         onClick={() => handleCardClick(index)}
                      >
                         <div className="service-content-img">
@@ -95,7 +68,13 @@ const Servicios = ({ scrollPosition }) => {
                            <>
                               <h3>{service.title}</h3>
                               <p>{service.description}</p>
-                              <button className="btn-service">
+                              <button
+                                 className="btn-service"
+                                 onClick={(e) => {
+                                    e.stopPropagation();
+                                    navigate(`/service/${service.id}`);
+                                 }}
+                              >
                                  View Service
                               </button>
                            </>
@@ -115,9 +94,8 @@ const Servicios = ({ scrollPosition }) => {
             {services.map((_, index) => (
                <button
                   key={index}
-                  className={`indicator ${
-                     index === activeIndex ? "active-indicator" : ""
-                  }`}
+                  className={`indicator ${index === activeIndex ? "active-indicator" : ""
+                     }`}
                   onClick={() => setActiveIndex(index)}
                />
             ))}

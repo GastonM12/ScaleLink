@@ -1,0 +1,135 @@
+.service-detail-container {
+    padding: 100px 20px 50px;
+    color: white;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.back-btn {
+    align-self: flex-start;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    transition: color 0.3s ease;
+}
+
+.back-btn:hover {
+    color: #646cff;
+}
+
+.service-detail-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3rem;
+    max-width: 1200px;
+    width: 100%;
+}
+
+.service-detail-image-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+}
+
+.service-detail-image-container img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    max-height: 500px;
+    object-fit: cover;
+}
+
+.service-features-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 20px;
+    width: 100%;
+    max-width: 500px;
+    /* Match image width roughly */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.service-features-card h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+    color: #fff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 10px;
+}
+
+.service-features-card ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.service-features-card li {
+    margin-bottom: 10px;
+    padding-left: 20px;
+    position: relative;
+    color: #ddd;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+
+.service-features-card li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: #646cff;
+    /* Accent color */
+    font-weight: bold;
+}
+
+.service-detail-info {
+    text-align: center;
+    max-width: 800px;
+}
+
+.service-detail-info h1 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(to right, #fff, #aaa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.service-detail-info p {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    color: #ccc;
+}
+
+@media (min-width: 1024px) {
+    .service-detail-content {
+        flex-direction: row;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 4rem;
+    }
+
+    .service-detail-image-container {
+        flex: 1;
+        max-width: 500px;
+    }
+
+    .service-detail-info {
+        flex: 1;
+        text-align: left;
+        padding-top: 20px;
+    }
+}

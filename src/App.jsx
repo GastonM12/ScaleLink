@@ -1,14 +1,15 @@
 import Logo from "./assets/ScaleLink.png";
 import React, { useEffect, useState } from "react";
 import "./App.css";
-import Home from "./components/Home";
+import { Routes, Route, useLocation } from "react-router-dom";
+import { AnimatePresence } from "motion/react";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
-import Servicios from "./components/Servicios";
-import Contacto from "./components/Contacto";
-import CasosExito from "./components/CasosExito";
+import HomePage from "./components/HomePage";
+import ServiceDetail from "./components/ServiceDetail";
 
 function App() {
+   const location = useLocation();
    const [scrollPosition, setScrollPosition] = useState({ x: 0, y: 0 });
 
    useEffect(() => {
@@ -31,10 +32,12 @@ function App() {
    return (
       <div className="containerHome">
          <Nav scrollPosition={scrollPosition} />
-         <Home />
-         <Servicios scrollPosition={scrollPosition} />
-         <Contacto />
-         <CasosExito />
+         <AnimatePresence mode="wait">
+            <Routes location={location} key={location.pathname}>
+               <Route path="/" element={<HomePage scrollPosition={scrollPosition} />} />
+               <Route path="/service/:id" element={<ServiceDetail />} />
+            </Routes>
+         </AnimatePresence>
          <Footer />
       </div>
    );
